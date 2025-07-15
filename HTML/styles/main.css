@@ -97,26 +97,7 @@
 {
     flex: 1;
 }
-.added-to-cart{
-    color: rgb(6, 125, 98);
-    font-size: 16px;
 
-    display: flex;
-    align-items: center;
-    margin-bottom: 8px;
-    opacity: 0;
-}
-.added-to-cart img{
-    height: 20px;
-    margin-right: 5px;
-}
-.add-to-cart-button  
-{
-    width: 100%;
-    padding: 8px;
-    border-radius:50px ;
-
-}
 
 select{
     color: rgb(33, 33, 33);
@@ -131,4 +112,34 @@ select{
 select:focus,
 input:focus{
     outline: 2px solid rgb(255, 153, blue);
+}
+
+/*Added TO Cart Message*/
+
+.added-to-cart{
+    color: rgb(6, 125, 98);
+    font-size: 16px;
+
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+.added-to-cart img{
+    height: 20px;
+    margin-right: 5px;
+}
+.add-to-cart-button  
+{
+    width: 100%;
+    padding: 8px;
+    border-radius:50px ;
+}
+
+.add-to-cart-visible{
+    opacity: 1;
+    max-height:40px ;
 }
