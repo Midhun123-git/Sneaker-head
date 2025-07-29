@@ -28,13 +28,31 @@ ProductHtml+=`
         </div>
         <div class="product-spacer">
         </div>
-        <div class="added-to-cart">
+        <div class="added-to-cart added-to-cart-${product.id}">
             Added
         </div>
-          <button class="add-to-cart-button"> Add To Cart</button>
+          <button class="add-to-cart-button js-add-to-cart" data-product-id="${product.id}"> Add To Cart</button>
       </div>
 `
 })
 
 
 document.querySelector('.js-product-grid').innerHTML=ProductHtml;
+document.querySelectorAll('.js-add-to-cart').forEach((button)=>
+{
+button.addEventListener('click',()=>{
+const productId=button.dataset.productId;
+message();
+function message()
+{
+    const addedtocart=document.querySelector(`.added-to-cart-${productId}`);
+    if(addedtocart)
+    {
+        addedtocart.classList.add('add-to-cart-visible');
+        setTimeout(()=>{
+            addedtocart.classList.remove('add-to-cart-visible');
+        },2000)
+    }
+}
+})
+})
