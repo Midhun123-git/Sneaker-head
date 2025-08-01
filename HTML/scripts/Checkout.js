@@ -1,4 +1,4 @@
-import { cart } from "./cart.js";
+import { cart ,RemovefromCart} from "./cart.js";
 import { products } from "../Model/product.js";
 let CartSummaryHTML;
 cart.forEach((Cartitem)=>{
@@ -37,7 +37,7 @@ CartSummaryHTML+=`
                                                     Update
                                                 </span>
 
-                                                <span class="delete-quantity-link">
+                                                <span class="delete-quantity-link  js-delete-link" data-product-id="${matchingProduct.id}">
                                                     Delete
                                                 </span>
                                         
@@ -96,7 +96,12 @@ CartSummaryHTML+=`
                                 </div>
     </div>
 `
-document.querySelector('.js-order-summary')
-.innerHTML=CartSummaryHTML;
-console.log(CartSummaryHTML);
+document.querySelector('.js-order-summary').innerHTML=CartSummaryHTML;
+document.querySelectorAll('.js-delete-link').forEach((link)=>{
+    link.addEventListener('click',()=>{
+       const productId=link.dataset.productId;
+      RemovefromCart(productId);
+ 
+    })
+})
 })

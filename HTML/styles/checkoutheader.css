@@ -226,7 +226,11 @@ padding: 18px;
 }
 }
 
-
+.delete-quantity-link,.update-quantity-link
+{
+    cursor: pointer;
+    color: rgb(119, 0, 255);
+}
 
 .delivery-options-title
 {

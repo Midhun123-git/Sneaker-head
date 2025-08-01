@@ -1,4 +1,4 @@
-export const cart=[
+export let cart=[
 {
     productId:'shoe1',
     quantity:1
@@ -38,4 +38,17 @@ export function AddToCart(productId)
         quantity
     })
     }  
+}
+
+
+export function RemovefromCart(productId)
+{
+const newcart=[];
+cart.forEach((Cartitem)=>{
+if(Cartitem.productId!== productId)
+{
+    newcart.push(Cartitem);
+}
+})
+cart=newcart;
 }
