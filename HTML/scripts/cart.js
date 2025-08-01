@@ -1,4 +1,13 @@
-export const cart=[];
+export const cart=[
+{
+    productId:'shoe1',
+    quantity:1
+},
+{
+    productId:'shoe2',
+    quantity:5
+}
+];
 
 export function AddToCart(productId)
 {
