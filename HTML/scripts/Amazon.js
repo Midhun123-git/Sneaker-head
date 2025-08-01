@@ -53,16 +53,22 @@ matchingItem=item;
 }
 })
 
+const  quantityselctor=document.querySelector(`.js-quantity-selector-${productId}`)
+const quantity=Number(quantityselctor.value);
+
+console.log(quantity);
+console.log(cart);
+
 if (matchingItem)
 {
-    matchingItem.quantity+=1
+    matchingItem.quantity+=1;
 }
 
 else
 {
 cart.push({
-    productId:productId,
-    quantity:1
+    productId,
+    quantity
 })
 }
 
@@ -72,28 +78,16 @@ cartQuantity+=item.quantity;
 
 })
 document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
+const addedtocart=document.querySelector(`.added-to-cart-${productId}`);
+addedtocart.classList.add('add-to-cart-visible');
+setTimeout(()=>{
+    addedtocart.classList.remove('add-to-cart-visible');
+},2000)
 
 
 
 
 
 
-
-
-
-
-
-message();
-function message()
-{
-    const addedtocart=document.querySelector(`.added-to-cart-${productId}`);
-    if(addedtocart)
-    {
-        addedtocart.classList.add('add-to-cart-visible');
-        setTimeout(()=>{
-            addedtocart.classList.remove('add-to-cart-visible');
-        },2000)
-    }
-}
 })
 })
