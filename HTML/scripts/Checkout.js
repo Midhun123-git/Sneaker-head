@@ -12,7 +12,8 @@ if(product.id === productId)
 })
 
 CartSummaryHTML+=`
-    <div class="cart-item-conatiner">
+    <div class="cart-item-conatiner 
+    js-cart-item-conatiner-${matchingProduct.id}">
                                     <div class="delivery-date">
                                         Delivery Date Tuesday July 23
                                     </div>
@@ -101,7 +102,8 @@ document.querySelectorAll('.js-delete-link').forEach((link)=>{
     link.addEventListener('click',()=>{
        const productId=link.dataset.productId;
       RemovefromCart(productId);
- 
+    const container=document.querySelector(`.js-cart-item-conatiner-${productId}`)
+ container.remove();
     })
 })
 })
