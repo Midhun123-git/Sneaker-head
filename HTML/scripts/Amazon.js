@@ -1,4 +1,5 @@
 import { products } from "../Model/product.js";
+import { cart ,AddToCart} from "./cart.js";  
 let ProductHtml='';
 products.forEach((product)=>{
 ProductHtml+=`
@@ -37,47 +38,31 @@ ProductHtml+=`
 })
 
 
+
+
+function UpdateCartQuantity()
+{
+    let cartQuantity=0;
+    cart.forEach((Cartitem)=>{
+    cartQuantity+=Cartitem.quantity;
+    
+    })
+    document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
+}
+
+
 document.querySelector('.js-product-grid').innerHTML=ProductHtml;
 
 document.querySelectorAll('.js-add-to-cart').forEach((button)=>
 {
 button.addEventListener('click',()=>{
-const productId=button.dataset.productId;
+const {productId}=button.dataset;
 
-let matchingItem;
+AddToCart(productId);
 
-cart.forEach((item)=>{
-if(productId === item.productId)
-{
-matchingItem=item;
-}
-})
+UpdateCartQuantity();
 
-const  quantityselctor=document.querySelector(`.js-quantity-selector-${productId}`)
-const quantity=Number(quantityselctor.value);
 
-console.log(quantity);
-console.log(cart);
-
-if (matchingItem)
-{
-    matchingItem.quantity+=1;
-}
-
-else
-{
-cart.push({
-    productId,
-    quantity
-})
-}
-
-let cartQuantity=0;
-cart.forEach((item)=>{
-cartQuantity+=item.quantity;
-
-})
-document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
 const addedtocart=document.querySelector(`.added-to-cart-${productId}`);
 addedtocart.classList.add('add-to-cart-visible');
 setTimeout(()=>{
