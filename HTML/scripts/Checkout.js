@@ -1,6 +1,6 @@
 import { cart ,RemovefromCart} from "./cart.js";
 import { products } from "../Model/product.js";
-let CartSummaryHTML;
+let CartSummaryHTML='';
 cart.forEach((Cartitem)=>{
 const productId=Cartitem.productId;
 let matchingProduct ;

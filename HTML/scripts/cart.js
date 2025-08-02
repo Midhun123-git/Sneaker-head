@@ -1,14 +1,22 @@
-export let cart=[
+export let cart=JSON.parse(localStorage.getItem('cart'));
+if(!cart)
 {
-    productId:'shoe1',
-    quantity:1
-},
-{
-    productId:'shoe2',
-    quantity:5
+    cart=[
+        {
+            productId:'shoe1',
+            quantity:1
+        },
+        {
+            productId:'shoe2',
+            quantity:5
+        }
+        ];
 }
-];
 
+function SavetoStorage()
+{
+   localStorage.setItem('cart',JSON.stringify(cart)); 
+}
 export function AddToCart(productId)
 {
     let matchingItem;
@@ -34,10 +42,11 @@ export function AddToCart(productId)
     else
     {
     cart.push({
-        productId,
-        quantity
+        productId:productId,
+        quantity:quantity
     })
     }  
+    SavetoStorage();
 }
 
 
@@ -51,4 +60,5 @@ if(Cartitem.productId!== productId)
 }
 })
 cart=newcart;
+SavetoStorage();
 }
