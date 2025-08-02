@@ -62,3 +62,15 @@ if(Cartitem.productId!== productId)
 cart=newcart;
 SavetoStorage();
 }
+
+
+export function  CalculateCartQuantity()
+{
+let cartQuantity=0;
+cart.forEach((Cartitem)=>{
+cartQuantity+=Cartitem.quantity;
+})
+return cartQuantity;
+}
+
+

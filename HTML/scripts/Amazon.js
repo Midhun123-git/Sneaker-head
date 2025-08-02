@@ -1,5 +1,5 @@
 import { products } from "../Model/product.js";
-import { cart ,AddToCart} from "./cart.js";  
+import { cart ,AddToCart,CalculateCartQuantity} from "./cart.js";  
 let ProductHtml='';
 products.forEach((product)=>{
 ProductHtml+=`
@@ -42,14 +42,10 @@ ProductHtml+=`
 
 function UpdateCartQuantity()
 {
-    let cartQuantity=0;
-    cart.forEach((Cartitem)=>{
-    cartQuantity+=Cartitem.quantity;
-    
-    })
+    const cartQuantity=CalculateCartQuantity();
     document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
 }
-
+UpdateCartQuantity();
 
 document.querySelector('.js-product-grid').innerHTML=ProductHtml;
 

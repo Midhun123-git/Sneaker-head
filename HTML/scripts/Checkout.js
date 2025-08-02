@@ -1,4 +1,4 @@
-import { cart ,RemovefromCart} from "./cart.js";
+import { cart ,RemovefromCart,CalculateCartQuantity} from "./cart.js";
 import { products } from "../Model/product.js";
 let CartSummaryHTML='';
 cart.forEach((Cartitem)=>{
@@ -104,6 +104,14 @@ document.querySelectorAll('.js-delete-link').forEach((link)=>{
       RemovefromCart(productId);
     const container=document.querySelector(`.js-cart-item-conatiner-${productId}`)
  container.remove();
+ UpdateCartQuantity();
     })
 })
 })
+function UpdateCartQuantity()
+{
+    const cartQuantity=CalculateCartQuantity();
+    document.querySelector('.js-return-home-link').innerHTML=`${cartQuantity} Items`;
+}
+
+UpdateCartQuantity();
