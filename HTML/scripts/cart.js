@@ -74,3 +74,15 @@ return cartQuantity;
 }
 
 
+export function Updatequantity(productId,newQuantity)
+{
+    let matchingItem;
+    cart.forEach((Cartitem)=>{
+if(productId === Cartitem.productId)
+{
+    matchingItem=Cartitem;
+}
+    })
+    matchingItem.quantity=newQuantity;
+    SavetoStorage();
+}
