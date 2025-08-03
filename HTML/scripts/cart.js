@@ -89,3 +89,17 @@ if(productId === Cartitem.productId)
     matchingItem.quantity=newQuantity;
     SavetoStorage();
 }
+
+export function UpdateDeliveryOption (productId,deliveryOptionId)
+{
+    let matchingItem;
+
+    cart.forEach((Cartitem)=>{
+    if(productId === Cartitem.productId)
+    {
+    matchingItem=Cartitem;
+    }
+    })
+    matchingItem.deliveryOptionId= deliveryOptionId;
+    SavetoStorage();
+}

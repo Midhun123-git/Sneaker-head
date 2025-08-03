@@ -1,4 +1,4 @@
-import { cart ,RemovefromCart,CalculateCartQuantity,Updatequantity} from "./cart.js";
+import { cart ,RemovefromCart,CalculateCartQuantity,Updatequantity,UpdateDeliveryOption} from "./cart.js";
 import { products } from "../Model/product.js";
 import  dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions } from "./deliveryoption.js";
@@ -106,7 +106,9 @@ deliveryoption.deliveryDays,
 const price= deliveryoption.price === 0 ? 'Free': `${deliveryoption.price}`
 const Ischecked=deliveryoption.id === Cartitem.deliveryOptionId
 HTML+=`
-                <div class="delivery-option">
+                <div class="delivery-option js-delivery-option" 
+                data-product-id="${matchingProduct.id}"
+                data-delivery-option-id="${deliveryoption.id}">
                                                             <input type="radio" ${Ischecked ? 'Checked': ''}
                                                             
                                                             class="delivery-option-input" name="delivery-option-${matchingProduct.id}">
@@ -172,5 +174,13 @@ const quantitylabel=document.querySelector(`.js-quantity-label-${productId}`);
 quantitylabel.innerHTML=newQuantity;
 
 UpdateCartQuantity();
+})
+})
+
+
+document.querySelectorAll('.js-delivery-option').forEach((element)=>{
+element.addEventListener('click',()=>{
+    const {productId,deliveryOptionId}=element.dataset;
+UpdateDeliveryOption(productId,deliveryOptionId)
 })
 })
