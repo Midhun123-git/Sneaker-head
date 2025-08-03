@@ -4,11 +4,13 @@ if(!cart)
     cart=[
         {
             productId:'shoe1',
-            quantity:1
+            quantity:1,
+            deliveryOptionId:'1'
         },
         {
             productId:'shoe2',
-            quantity:5
+            quantity:5,
+            deliveryOptionId:'2'
         }
         ];
 }
@@ -43,7 +45,8 @@ export function AddToCart(productId)
     {
     cart.push({
         productId:productId,
-        quantity:quantity
+        quantity:quantity,
+        deliveryOptionId:'1'
     })
     }  
     SavetoStorage();
