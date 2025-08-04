@@ -2,8 +2,9 @@ import { cart, RemovefromCart, CalculateCartQuantity, Updatequantity, UpdateDeli
 import { products} from "../../Model/product.js";
 import { GetProducts ,getdeliveryoption} from "./paymentsummary.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+import { RenderPaymentSummary } from "./paymentsummary.js";
 import { deliveryOptions } from "../deliveryoption.js";
-
+import { formatCurency } from "./utils/money.js";
 const today=dayjs();
 const deliverydate=today.add(7,'days');
 console.log(deliverydate);
@@ -52,7 +53,7 @@ export function Renderordersummary()
                                                                 </div>
 
                                                                 <div class="product-price">
-                                                                    ${matchingProduct.price}
+                                                                    ${formatCurency(matchingProduct.price)}
                                                                 </div>
 
                                                                 <div class="product-quantity">
@@ -103,7 +104,7 @@ export function Renderordersummary()
                         )
 
 
-                    const price= deliveryoption.price === 0 ? 'Free': `${deliveryoption.price}`
+                    const price= deliveryoption.price === 0 ? 'Free': `${formatCurency(deliveryoption.price)}`
                     const Ischecked=deliveryoption.id === Cartitem.deliveryOptionId
                     HTML+=`
                                     <div class="delivery-option js-delivery-option" 
@@ -138,6 +139,7 @@ export function Renderordersummary()
                         RemovefromCart(productId);
                         const container=document.querySelector(`.js-cart-item-conatiner-${productId}`)
                     container.remove();
+                    RenderPaymentSummary()
                     UpdateCartQuantity();
                         })
                     })
@@ -183,6 +185,7 @@ export function Renderordersummary()
                         const {productId,deliveryOptionId}=element.dataset;
                     UpdateDeliveryOption(productId,deliveryOptionId)
                     Renderordersummary();
+                    RenderPaymentSummary();
                     })
                     })
 }

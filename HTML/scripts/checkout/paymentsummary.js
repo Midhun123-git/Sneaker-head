@@ -1,7 +1,7 @@
 import { cart } from "../cart.js";
 import { products } from "../../Model/product.js";
 import { deliveryOptions } from "../deliveryoption.js";
-
+import { formatCurency } from "./utils/money.js";
 export function GetProducts(productId) {
   let matchingProduct;
   products.forEach((product) => {
@@ -46,27 +46,27 @@ export function RenderPaymentSummary() {
 
                             <div class="payement-summary-row">
                                 <div>Itemsa(3):</div>
-                                <div class="payement-summary-money">$${productprice}</div>
+                                <div class="payement-summary-money">$${formatCurency(productprice)}</div>
                             </div>
                             
                             <div class="payement-summary-row ">
                                 <div>Shipping :& Handling</div>
-                                <div  class="payement-summary-money">$${shippingprice}</div>
+                                <div  class="payement-summary-money">$${formatCurency(shippingprice)}</div>
                             </div>
 
                             <div class="payement-summary-row subtotal-row">
                                 <div>Total Before Tax</div>
-                                <div class="payemnet-summary-money">$${taxbeforetax}</div>
+                                <div class="payemnet-summary-money">$${formatCurency(taxbeforetax)}</div>
                             </div>
 
                                 <div class="payement-summary-row">
                                     <div>]Estimated Tax (10%):</div>
-                                    <div class="payement-summary-money">$${tax}</div>
+                                    <div class="payement-summary-money">$${formatCurency(tax)}</div>
                                 </div>
                                 
                                 <div class="payement-summary-row total-row">
                                     <div>Order Total:</div>
-                                    <div class="payement-summary-money">$${totalcents}</div>
+                                    <div class="payement-summary-money">$${formatCurency(totalcents)}</div>
                                 </div>
 
                                 <button class="Place-Order-Button">
