@@ -38,6 +38,7 @@ export function RenderPaymentSummary() {
   const tax=taxbeforetax*0.1;
   const  totalcents=taxbeforetax + tax;
 
+  
 
   const paymentsummaryHTML=`
                 <div class="payement-summary-title">
@@ -45,7 +46,7 @@ export function RenderPaymentSummary() {
                             </div>
 
                             <div class="payement-summary-row">
-                                <div>Itemsa(3):</div>
+                                <div>Items(${cart.reduce((total, item) => total + item.quantity, 0)}):</div>
                                 <div class="payement-summary-money">$${formatCurency(productprice)}</div>
                             </div>
                             
@@ -75,3 +76,6 @@ export function RenderPaymentSummary() {
   `;
   document.querySelector('.js-payment-summary').innerHTML=paymentsummaryHTML;
 }
+
+
+
